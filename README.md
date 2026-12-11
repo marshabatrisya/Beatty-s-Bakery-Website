@@ -1,4 +1,4 @@
-# FreshMart Grocery Management System
+# Beatty's Bakery Management System
 A responsive grocery management interface with sample data.
 ## Features
 Login simulation, dashboard, product and order tables,
