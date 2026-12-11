@@ -449,20 +449,42 @@
 
     const STORAGE_KEY = "beattysBakeryProducts";
 
+    // PRODUCT IMAGE PATHS
+    // Replace the example filenames with your own image filenames.
     const defaultProducts = [
-      { id: "P001", name: "Apple", category: "Other", price: 2.50, stock: 50, image: "" },
-      { id: "P002", name: "Milk", category: "Beverage", price: 7.90, stock: 25, image: "" },
-      { id: "P003", name: "Bread", category: "Bread", price: 3.50, stock: 0, image: "" },
-      { id: "P004", name: "Carrot", category: "Other", price: 4.00, stock: 30, image: "" },
-      { id: "P005", name: "Rice", category: "Other", price: 18.00, stock: 40, image: "" }
+      { id: "P001", name: "Butter Croissant", category: "Pastry", price: 3.90, stock: 50, image: "images/croissant.jpg" },
+      { id: "P002", name: "Baklava", category: "Dessert", price: 7.00, stock: 25, image: "images/baklava.jpg" },
+      { id: "P003", name: "Pavlova Berries", category: "Dessert", price: 12.00, stock: 0, image: "images/pavlova.jpg" },
+      { id: "P004", name: "Strawberry Sandwich", category: "Cake", price: 8.00, stock: 30, image: "images/strawberry sandwich cake.jpg" },
+      { id: "P005", name: "Tiramisu Cheese", category: "Dessert", price: 8.00, stock: 40, image: "images/tiramisu cheese.jpg" },
+      { id: "P007", name: "Shiopan", category: "Bread", price: 3.90, stock: 10, image: "images/shiopan.jpg" },
+      { id: "P008", name: "Cream Cheese Garlic", category: "Bread", price: 5.00, stock: 20, image: "images/cream cheese garlic.jpg" },
+      { id: "P009", name: "Sourdough (Plain)", category: "Bread", price: 5.00, stock: 5, image: "images/sourdough.jpg" }
     ];
 
     function loadProducts() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
+
         if (saved === null) return defaultProducts;
+
         const parsed = JSON.parse(saved);
-        return Array.isArray(parsed) ? parsed : defaultProducts;
+
+        if (!Array.isArray(parsed)) return defaultProducts;
+
+        // Keep existing products, but use the default image paths
+        // for the nine original products if they have no saved image.
+        return parsed.map(product => {
+          const defaultProduct = defaultProducts.find(
+            item => item.id === product.id
+          );
+
+          return {
+            ...product,
+            image: product.image || defaultProduct?.image || ""
+          };
+        });
+
       } catch (error) {
         return defaultProducts;
       }
@@ -488,6 +510,7 @@
     const imagePreview = document.getElementById("imagePreview");
     const imagePlaceholder = document.getElementById("imagePlaceholder");
 
+
     function saveProducts() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
@@ -495,6 +518,7 @@
         alert("Unable to save. The browser storage may be full. Try using smaller images.");
       }
     }
+
 
     function escapeHTML(value) {
       return String(value).replace(/[&<>"']/g, char => ({
@@ -506,11 +530,14 @@
       })[char]);
     }
 
+
     function formatPrice(price) {
       return Number(price).toFixed(2);
     }
 
+
     function updateSummary() {
+
       document.getElementById("totalProducts").textContent = products.length;
 
       document.getElementById("availableProducts").textContent =
@@ -521,8 +548,11 @@
 
       document.getElementById("totalCategories").textContent =
         new Set(products.map(product => product.category)).size;
+
     }
 
+
+    // RENDER PRODUCTS
     function renderProducts() {
 
       const searchValue = searchInput.value.toLowerCase();
@@ -543,12 +573,25 @@
         const card = document.createElement("article");
         card.className = "bakery-product-card";
 
+        // IMAGE SRC
         const imageContent = product.image
-          ? `<img src="${product.image}" alt="${escapeHTML(product.name)}">`
-          : `<div class="product-image-placeholder">
-               <i class="bi bi-cake2"></i>
-               <span>Add product photo</span>
-             </div>`;
+          ? `
+            <img
+              src="${escapeHTML(product.image)}"
+              alt="${escapeHTML(product.name)}"
+              onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+            >
+            <div class="product-image-placeholder" hidden>
+              <i class="bi bi-image"></i>
+              <span>Image not found</span>
+            </div>
+          `
+          : `
+            <div class="product-image-placeholder">
+              <i class="bi bi-cake2"></i>
+              <span>Add product photo</span>
+            </div>
+          `;
 
         const statusClass = Number(product.stock) > 0
           ? "in-stock"
@@ -561,10 +604,13 @@
         card.innerHTML = `
 
           <div class="bakery-product-image">
+
             ${imageContent}
+
             <span class="product-card-status ${statusClass}">
               ${statusText}
             </span>
+
           </div>
 
           <div class="bakery-product-details">
@@ -576,16 +622,19 @@
             <h4>${escapeHTML(product.name)}</h4>
 
             <div class="product-card-bottom">
+
               <div>
                 <strong class="product-card-price">
                   RM${formatPrice(product.price)}
                 </strong>
+
                 <small>${Number(product.stock)} units available</small>
               </div>
 
               <span class="product-card-id">
                 ${escapeHTML(product.id)}
               </span>
+
             </div>
 
             <div class="product-card-actions">
@@ -610,27 +659,34 @@
       });
 
       updateSummary();
+
     }
 
 
+    // RESET IMAGE PREVIEW
     function resetImagePreview() {
+
       selectedImage = "";
       imageInput.value = "";
       imagePreview.src = "";
       imagePreview.hidden = true;
       imagePlaceholder.hidden = false;
+
     }
 
 
+    // SHOW IMAGE PREVIEW
     function showImagePreview(image) {
+
       selectedImage = image;
       imagePreview.src = image;
       imagePreview.hidden = false;
       imagePlaceholder.hidden = true;
+
     }
 
 
-    // Compress uploaded image before saving
+    // COMPRESS UPLOADED IMAGE
     function compressImage(file) {
 
       return new Promise((resolve, reject) => {
@@ -672,6 +728,7 @@
     }
 
 
+    // IMAGE UPLOAD
     imageInput.addEventListener("change", async function() {
 
       const file = this.files[0];
@@ -691,30 +748,36 @@
       }
 
       try {
+
         const compressed = await compressImage(file);
         showImagePreview(compressed);
+
       } catch (error) {
+
         alert("Unable to load this image. Please try another image.");
         this.value = "";
+
       }
 
     });
 
 
-    // Open Add Product Modal
+    // OPEN ADD PRODUCT MODAL
     document.getElementById("addProductBtn").addEventListener("click", () => {
 
       form.reset();
+
       document.getElementById("editProductId").value = "";
       document.getElementById("modalTitle").textContent = "Add New Product";
 
       resetImagePreview();
+
       productModal.show();
 
     });
 
 
-    // Open Edit Product Modal
+    // EDIT AND DELETE PRODUCT
     gallery.addEventListener("click", event => {
 
       const editButton = event.target.closest("[data-edit]");
@@ -749,7 +812,7 @@
       }
 
 
-      // Open Delete Confirmation
+      // DELETE CONFIRMATION
       if (deleteButton) {
 
         pendingDeleteId = deleteButton.dataset.delete;
@@ -760,7 +823,7 @@
     });
 
 
-    // Save New Product or Update Existing Product
+    // SAVE OR UPDATE PRODUCT
     form.addEventListener("submit", event => {
 
       event.preventDefault();
@@ -772,11 +835,20 @@
       const price = Number(document.getElementById("productPrice").value);
       const stock = Number(document.getElementById("productStock").value);
 
-      if (!name || !category || !Number.isFinite(price) ||
-          !Number.isFinite(stock) || price <= 0 || stock < 0) {
+      if (
+        !name ||
+        !category ||
+        !Number.isFinite(price) ||
+        !Number.isFinite(stock) ||
+        price <= 0 ||
+        stock < 0
+      ) {
+
         alert("Please enter valid product details.");
         return;
+
       }
+
 
       if (editId) {
 
@@ -789,7 +861,7 @@
         product.price = price;
         product.stock = stock;
 
-        // Keep old image if no new image was selected
+        // Keep existing image if no new image is selected
         if (selectedImage) {
           product.image = selectedImage;
         }
@@ -797,17 +869,22 @@
       } else {
 
         const nextNumber = products.reduce((max, product) => {
+
           const number = Number(product.id.replace("P", ""));
+
           return Math.max(max, Number.isFinite(number) ? number : 0);
+
         }, 0) + 1;
 
         products.push({
+
           id: "P" + String(nextNumber).padStart(3, "0"),
           name,
           category,
           price,
           stock,
           image: selectedImage
+
         });
 
       }
@@ -816,13 +893,14 @@
       renderProducts();
 
       productModal.hide();
+
       form.reset();
       resetImagePreview();
 
     });
 
 
-    // Confirm Delete
+    // CONFIRM DELETE
     document.getElementById("confirmDelete").addEventListener("click", () => {
 
       if (!pendingDeleteId) return;
@@ -840,11 +918,11 @@
     });
 
 
-    // Search Products
+    // SEARCH PRODUCTS
     searchInput.addEventListener("input", renderProducts);
 
 
-    // Initial Display
+    // INITIAL DISPLAY
     renderProducts();
 
   })();
