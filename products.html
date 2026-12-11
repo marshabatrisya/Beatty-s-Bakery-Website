@@ -139,7 +139,7 @@
           </div>
           <div class="stat-info">
             <span>Total Products</span>
-            <h3 id="totalProducts">5</h3>
+            <h3 id="totalProducts">8</h3>
             <small>Products in inventory</small>
           </div>
           <i class="bi bi-three-dots stat-more"></i>
@@ -151,7 +151,7 @@
           </div>
           <div class="stat-info">
             <span>Available Products</span>
-            <h3 id="availableProducts">4</h3>
+            <h3 id="availableProducts">7</h3>
             <small>Currently in stock</small>
           </div>
           <i class="bi bi-three-dots stat-more"></i>
@@ -175,7 +175,7 @@
           </div>
           <div class="stat-info">
             <span>Product Categories</span>
-            <h3 id="totalCategories">5</h3>
+            <h3 id="totalCategories">4</h3>
             <small>Different categories</small>
           </div>
           <i class="bi bi-three-dots stat-more"></i>
@@ -450,45 +450,127 @@
     const STORAGE_KEY = "beattysBakeryProducts";
 
     // PRODUCT IMAGE PATHS
-    // Replace the example filenames with your own image filenames.
+    // Images are stored in the same GitHub folder as products.html.
     const defaultProducts = [
-      { id: "P001", name: "Butter Croissant", category: "Pastry", price: 3.90, stock: 50, image: "images/croissant.jpg" },
-      { id: "P002", name: "Baklava", category: "Dessert", price: 7.00, stock: 25, image: "images/baklava.jpg" },
-      { id: "P003", name: "Pavlova Berries", category: "Dessert", price: 12.00, stock: 0, image: "images/pavlova.jpg" },
-      { id: "P004", name: "Strawberry Sandwich", category: "Cake", price: 8.00, stock: 30, image: "images/strawberry sandwich cake.jpg" },
-      { id: "P005", name: "Tiramisu Cheese", category: "Dessert", price: 8.00, stock: 40, image: "images/tiramisu cheese.jpg" },
-      { id: "P007", name: "Shiopan", category: "Bread", price: 3.90, stock: 10, image: "images/shiopan.jpg" },
-      { id: "P008", name: "Cream Cheese Garlic", category: "Bread", price: 5.00, stock: 20, image: "images/cream cheese garlic.jpg" },
-      { id: "P009", name: "Sourdough (Plain)", category: "Bread", price: 5.00, stock: 5, image: "images/sourdough.jpg" }
+
+      {
+        id: "P001",
+        name: "Butter Croissant",
+        category: "Pastry",
+        price: 3.90,
+        stock: 50,
+        image: "./croissant.jpg"
+      },
+
+      {
+        id: "P002",
+        name: "Baklava",
+        category: "Dessert",
+        price: 7.00,
+        stock: 25,
+        image: "./baklava.jpg"
+      },
+
+      {
+        id: "P003",
+        name: "Pavlova Berries",
+        category: "Dessert",
+        price: 12.00,
+        stock: 0,
+        image: "./pavlova.jpg"
+      },
+
+      {
+        id: "P004",
+        name: "Strawberry Sandwich",
+        category: "Cake",
+        price: 8.00,
+        stock: 30,
+        image: "./strawberry sandwich cake.jpg"
+      },
+
+      {
+        id: "P005",
+        name: "Tiramisu Cheese",
+        category: "Dessert",
+        price: 8.00,
+        stock: 40,
+        image: "./tiramisu cheese.jpg"
+      },
+
+      {
+        id: "P007",
+        name: "Shiopan",
+        category: "Bread",
+        price: 3.90,
+        stock: 10,
+        image: "./shiopan.jpg"
+      },
+
+      {
+        id: "P008",
+        name: "Cream Cheese Garlic",
+        category: "Bread",
+        price: 5.00,
+        stock: 20,
+        image: "./cream cheese garlic.jpg"
+      },
+
+      {
+        id: "P009",
+        name: "Sourdough (Plain)",
+        category: "Bread",
+        price: 5.00,
+        stock: 5,
+        image: "./sourdough.jpg"
+      }
+
     ];
 
+
+    // LOAD PRODUCTS
     function loadProducts() {
+
       try {
+
         const saved = localStorage.getItem(STORAGE_KEY);
 
-        if (saved === null) return defaultProducts;
+        if (saved === null) {
+          return defaultProducts;
+        }
 
         const parsed = JSON.parse(saved);
 
-        if (!Array.isArray(parsed)) return defaultProducts;
+        if (!Array.isArray(parsed)) {
+          return defaultProducts;
+        }
 
-        // Keep existing products, but use the default image paths
-        // for the nine original products if they have no saved image.
+        // Update old image paths while keeping uploaded images.
         return parsed.map(product => {
+
           const defaultProduct = defaultProducts.find(
             item => item.id === product.id
           );
 
           return {
             ...product,
-            image: product.image || defaultProduct?.image || ""
+
+            image: product.image?.startsWith("data:")
+              ? product.image
+              : (defaultProduct?.image || product.image || "")
+
           };
+
         });
 
       } catch (error) {
+
         return defaultProducts;
+
       }
+
     }
+
 
     let products = loadProducts();
     let selectedImage = "";
@@ -511,34 +593,51 @@
     const imagePlaceholder = document.getElementById("imagePlaceholder");
 
 
+    // SAVE PRODUCTS
     function saveProducts() {
+
       try {
+
         localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+
       } catch (error) {
+
         alert("Unable to save. The browser storage may be full. Try using smaller images.");
+
       }
+
     }
 
 
+    // ESCAPE HTML
     function escapeHTML(value) {
+
       return String(value).replace(/[&<>"']/g, char => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#039;"
+
       })[char]);
+
     }
 
 
+    // FORMAT PRICE
     function formatPrice(price) {
+
       return Number(price).toFixed(2);
+
     }
 
 
+    // UPDATE SUMMARY
     function updateSummary() {
 
-      document.getElementById("totalProducts").textContent = products.length;
+      document.getElementById("totalProducts").textContent =
+        products.length;
 
       document.getElementById("availableProducts").textContent =
         products.filter(product => Number(product.stock) > 0).length;
@@ -558,9 +657,11 @@
       const searchValue = searchInput.value.toLowerCase();
 
       const filteredProducts = products.filter(product =>
+
         product.name.toLowerCase().includes(searchValue) ||
         product.id.toLowerCase().includes(searchValue) ||
         product.category.toLowerCase().includes(searchValue)
+
       );
 
       gallery.innerHTML = "";
@@ -568,30 +669,37 @@
       document.getElementById("galleryEmpty").hidden =
         filteredProducts.length !== 0;
 
+
       filteredProducts.forEach(product => {
 
         const card = document.createElement("article");
+
         card.className = "bakery-product-card";
 
-        // IMAGE SRC
+
+        // PRODUCT IMAGE USING IMG SRC
         const imageContent = product.image
+
           ? `
             <img
               src="${escapeHTML(product.image)}"
               alt="${escapeHTML(product.name)}"
               onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
             >
+
             <div class="product-image-placeholder" hidden>
               <i class="bi bi-image"></i>
               <span>Image not found</span>
             </div>
           `
+
           : `
             <div class="product-image-placeholder">
               <i class="bi bi-cake2"></i>
               <span>Add product photo</span>
             </div>
           `;
+
 
         const statusClass = Number(product.stock) > 0
           ? "in-stock"
@@ -600,6 +708,7 @@
         const statusText = Number(product.stock) > 0
           ? "In Stock"
           : "Out of Stock";
+
 
         card.innerHTML = `
 
@@ -613,6 +722,7 @@
 
           </div>
 
+
           <div class="bakery-product-details">
 
             <span class="product-card-category">
@@ -621,14 +731,19 @@
 
             <h4>${escapeHTML(product.name)}</h4>
 
+
             <div class="product-card-bottom">
 
               <div>
+
                 <strong class="product-card-price">
                   RM${formatPrice(product.price)}
                 </strong>
 
-                <small>${Number(product.stock)} units available</small>
+                <small>
+                  ${Number(product.stock)} units available
+                </small>
+
               </div>
 
               <span class="product-card-id">
@@ -637,14 +752,21 @@
 
             </div>
 
+
             <div class="product-card-actions">
 
-              <button class="edit-product-button" data-edit="${escapeHTML(product.id)}">
+              <button
+                class="edit-product-button"
+                data-edit="${escapeHTML(product.id)}"
+              >
                 <i class="bi bi-pencil-square"></i>
                 Edit
               </button>
 
-              <button class="delete-product-button" data-delete="${escapeHTML(product.id)}">
+              <button
+                class="delete-product-button"
+                data-delete="${escapeHTML(product.id)}"
+              >
                 <i class="bi bi-trash3"></i>
                 Delete
               </button>
@@ -652,11 +774,14 @@
             </div>
 
           </div>
+
         `;
+
 
         gallery.appendChild(card);
 
       });
+
 
       updateSummary();
 
@@ -667,9 +792,12 @@
     function resetImagePreview() {
 
       selectedImage = "";
+
       imageInput.value = "";
+
       imagePreview.src = "";
       imagePreview.hidden = true;
+
       imagePlaceholder.hidden = false;
 
     }
@@ -679,8 +807,10 @@
     function showImagePreview(image) {
 
       selectedImage = image;
+
       imagePreview.src = image;
       imagePreview.hidden = false;
+
       imagePlaceholder.hidden = true;
 
     }
@@ -700,6 +830,7 @@
           img.onload = () => {
 
             const maxWidth = 800;
+
             const scale = Math.min(1, maxWidth / img.width);
 
             const canvas = document.createElement("canvas");
@@ -709,18 +840,28 @@
 
             const ctx = canvas.getContext("2d");
 
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            ctx.drawImage(
+              img,
+              0,
+              0,
+              canvas.width,
+              canvas.height
+            );
 
-            resolve(canvas.toDataURL("image/jpeg", 0.78));
+            resolve(
+              canvas.toDataURL("image/jpeg", 0.78)
+            );
 
           };
 
           img.onerror = reject;
+
           img.src = event.target.result;
 
         };
 
         reader.onerror = reject;
+
         reader.readAsDataURL(file);
 
       });
@@ -735,26 +876,39 @@
 
       if (!file) return;
 
+
       if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+
         alert("Please select a JPG, PNG or WEBP image.");
+
         this.value = "";
+
         return;
+
       }
 
+
       if (file.size > 8 * 1024 * 1024) {
+
         alert("Please choose an image smaller than 8MB.");
+
         this.value = "";
+
         return;
+
       }
+
 
       try {
 
         const compressed = await compressImage(file);
+
         showImagePreview(compressed);
 
       } catch (error) {
 
         alert("Unable to load this image. Please try another image.");
+
         this.value = "";
 
       }
@@ -768,7 +922,9 @@
       form.reset();
 
       document.getElementById("editProductId").value = "";
-      document.getElementById("modalTitle").textContent = "Add New Product";
+
+      document.getElementById("modalTitle").textContent =
+        "Add New Product";
 
       resetImagePreview();
 
@@ -781,8 +937,11 @@
     gallery.addEventListener("click", event => {
 
       const editButton = event.target.closest("[data-edit]");
+
       const deleteButton = event.target.closest("[data-delete]");
 
+
+      // EDIT PRODUCT
       if (editButton) {
 
         const product = products.find(
@@ -791,15 +950,28 @@
 
         if (!product) return;
 
+
         form.reset();
 
-        document.getElementById("editProductId").value = product.id;
-        document.getElementById("productName").value = product.name;
-        document.getElementById("productCategory").value = product.category;
-        document.getElementById("productPrice").value = product.price;
-        document.getElementById("productStock").value = product.stock;
+        document.getElementById("editProductId").value =
+          product.id;
 
-        document.getElementById("modalTitle").textContent = "Edit Product";
+        document.getElementById("productName").value =
+          product.name;
+
+        document.getElementById("productCategory").value =
+          product.category;
+
+        document.getElementById("productPrice").value =
+          product.price;
+
+        document.getElementById("productStock").value =
+          product.stock;
+
+
+        document.getElementById("modalTitle").textContent =
+          "Edit Product";
+
 
         resetImagePreview();
 
@@ -812,10 +984,11 @@
       }
 
 
-      // DELETE CONFIRMATION
+      // DELETE PRODUCT
       if (deleteButton) {
 
         pendingDeleteId = deleteButton.dataset.delete;
+
         deleteModal.show();
 
       }
@@ -823,17 +996,27 @@
     });
 
 
-    // SAVE OR UPDATE PRODUCT
+    // SAVE NEW PRODUCT OR UPDATE EXISTING PRODUCT
     form.addEventListener("submit", event => {
 
       event.preventDefault();
 
-      const editId = document.getElementById("editProductId").value;
 
-      const name = document.getElementById("productName").value.trim();
-      const category = document.getElementById("productCategory").value;
-      const price = Number(document.getElementById("productPrice").value);
-      const stock = Number(document.getElementById("productStock").value);
+      const editId =
+        document.getElementById("editProductId").value;
+
+      const name =
+        document.getElementById("productName").value.trim();
+
+      const category =
+        document.getElementById("productCategory").value;
+
+      const price =
+        Number(document.getElementById("productPrice").value);
+
+      const stock =
+        Number(document.getElementById("productStock").value);
+
 
       if (
         !name ||
@@ -845,56 +1028,78 @@
       ) {
 
         alert("Please enter valid product details.");
+
         return;
 
       }
 
 
+      // UPDATE EXISTING PRODUCT
       if (editId) {
 
-        const product = products.find(item => item.id === editId);
+        const product = products.find(
+          item => item.id === editId
+        );
 
         if (!product) return;
+
 
         product.name = name;
         product.category = category;
         product.price = price;
         product.stock = stock;
 
-        // Keep existing image if no new image is selected
+
+        // Keep old image if no new image was selected
         if (selectedImage) {
+
           product.image = selectedImage;
+
         }
 
       } else {
 
+
+        // GENERATE NEW PRODUCT ID
         const nextNumber = products.reduce((max, product) => {
 
-          const number = Number(product.id.replace("P", ""));
+          const number = Number(
+            product.id.replace("P", "")
+          );
 
-          return Math.max(max, Number.isFinite(number) ? number : 0);
+          return Math.max(
+            max,
+            Number.isFinite(number) ? number : 0
+          );
 
         }, 0) + 1;
 
+
+        // ADD NEW PRODUCT
         products.push({
 
           id: "P" + String(nextNumber).padStart(3, "0"),
+
           name,
           category,
           price,
           stock,
+
           image: selectedImage
 
         });
 
       }
 
+
       saveProducts();
+
       renderProducts();
 
       productModal.hide();
 
       form.reset();
+
       resetImagePreview();
 
     });
@@ -905,14 +1110,18 @@
 
       if (!pendingDeleteId) return;
 
+
       products = products.filter(
         product => product.id !== pendingDeleteId
       );
 
+
       saveProducts();
+
       renderProducts();
 
       pendingDeleteId = null;
+
       deleteModal.hide();
 
     });
