@@ -1,0 +1,491 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Beatty's Bakery Customer Orders">
+
+  <title>Orders | Beatty's Bakery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+  <!-- FLOATING BUBBLE BACKGROUND -->
+  <div class="dashboard-bubbles" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-brand">
+
+        <div class="sidebar-logo">
+          <i class="bi bi-cake2-fill"></i>
+        </div>
+
+        <div>
+          <h4>Beatty's</h4>
+        </div>
+
+      </div>
+
+      <div class="sidebar-label">MAIN MENU</div>
+
+      <nav class="sidebar-nav">
+
+        <a href="dashboard.html" class="sidebar-link">
+          <i class="bi bi-grid-1x2-fill"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="products.html" class="sidebar-link">
+          <i class="bi bi-box-seam"></i>
+          <span>Products</span>
+        </a>
+
+        <a href="orders.html" class="sidebar-link active">
+          <i class="bi bi-receipt"></i>
+          <span>Orders</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="sidebar-help">
+          <i class="bi bi-heart-fill"></i>
+          <p>Made with love, baked with passion.</p>
+        </div>
+
+        <a href="index.html" class="sidebar-link logout-link">
+          <i class="bi bi-box-arrow-left"></i>
+          <span>Logout</span>
+        </a>
+
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+      <!-- TOPBAR -->
+      <header class="dashboard-topbar">
+
+        <div>
+          <span class="dashboard-date">BEATTY'S BAKERY · EST. 2026</span>
+          <h2>Orders</h2>
+        </div>
+
+        <div class="admin-profile">
+
+          <div class="admin-avatar">
+            <i class="bi bi-person-fill"></i>
+          </div>
+
+          <div>
+            <strong>Admin</strong>
+            <span>Administrator</span>
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- WELCOME BANNER -->
+      <section class="dashboard-welcome">
+
+        <div class="welcome-banner-content">
+
+          <span class="banner-tag">MADE FRESH, DELIVERED WITH LOVE</span>
+
+          <h1>Customer Orders <span>♡</span></h1>
+
+          <p>
+            Keep track of every order and make sure
+            every customer gets a little taste of happiness.
+          </p>
+
+          <a href="#order-records" class="banner-button">
+            View Orders <i class="bi bi-arrow-down"></i>
+          </a>
+
+        </div>
+
+        <div class="banner-decoration">
+          <i class="bi bi-bag-heart-fill"></i>
+          <span>♡</span>
+          <span>✧</span>
+        </div>
+
+      </section>
+
+
+      <!-- SUMMARY CARDS -->
+      <section class="dashboard-stats">
+
+        <div class="stat-card">
+
+          <div class="stat-icon pink-icon">
+            <i class="bi bi-receipt"></i>
+          </div>
+
+          <div class="stat-info">
+            <span>Total Orders</span>
+            <h3>5</h3>
+            <small>Recorded orders</small>
+          </div>
+
+          <i class="bi bi-three-dots stat-more"></i>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-icon green-icon">
+            <i class="bi bi-check-circle"></i>
+          </div>
+
+          <div class="stat-info">
+            <span>Completed</span>
+            <h3>3</h3>
+            <small>Successfully completed</small>
+          </div>
+
+          <i class="bi bi-three-dots stat-more"></i>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-icon peach-icon">
+            <i class="bi bi-clock-history"></i>
+          </div>
+
+          <div class="stat-info">
+            <span>Pending</span>
+            <h3>1</h3>
+            <small>Waiting for completion</small>
+          </div>
+
+          <i class="bi bi-three-dots stat-more"></i>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-icon purple-icon">
+            <i class="bi bi-x-circle"></i>
+          </div>
+
+          <div class="stat-info">
+            <span>Cancelled</span>
+            <h3>1</h3>
+            <small>Cancelled orders</small>
+          </div>
+
+          <i class="bi bi-three-dots stat-more"></i>
+
+        </div>
+
+      </section>
+
+
+      <!-- ORDER RECORDS -->
+      <section class="dashboard-panel order-records-panel" id="order-records">
+
+        <div class="panel-heading">
+
+          <div>
+            <h3>Customer Orders</h3>
+            <p>Manage and review customer order records</p>
+          </div>
+
+          <span class="panel-badge">
+            <i class="bi bi-calendar3"></i>
+            2026
+          </span>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="order-toolbar">
+
+          <div class="order-search-box">
+            <i class="bi bi-search"></i>
+
+            <input
+              type="text"
+              id="orderSearch"
+              placeholder="Search customer or order ID..."
+            >
+          </div>
+
+          <select id="statusFilter" class="order-filter">
+            <option value="all">All Status</option>
+            <option value="completed">Completed</option>
+            <option value="pending">Pending</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+
+          <span class="order-record-count" id="orderCount">
+            5 orders found
+          </span>
+
+        </div>
+
+
+        <!-- ORDER TABLE -->
+        <div class="table-responsive">
+
+          <table class="table order-table" id="ordersTable">
+
+            <thead>
+              <tr>
+                <th>ORDER ID</th>
+                <th>CUSTOMER</th>
+                <th>MONTH</th>
+                <th>TOTAL</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr data-status="completed">
+                <td class="order-id">O001</td>
+
+                <td>
+                  <div class="customer-name">
+                    <div class="customer-avatar pink-icon">A</div>
+                    <strong>Ali</strong>
+                  </div>
+                </td>
+
+                <td>January</td>
+                <td class="order-price">RM45.00</td>
+
+                <td>
+                  <span class="order-status completed-status">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Completed
+                  </span>
+                </td>
+              </tr>
+
+
+              <tr data-status="pending">
+                <td class="order-id">O002</td>
+
+                <td>
+                  <div class="customer-name">
+                    <div class="customer-avatar peach-icon">S</div>
+                    <strong>Siti</strong>
+                  </div>
+                </td>
+
+                <td>February</td>
+                <td class="order-price">RM72.00</td>
+
+                <td>
+                  <span class="order-status pending-status">
+                    <i class="bi bi-clock-fill"></i>
+                    Pending
+                  </span>
+                </td>
+              </tr>
+
+
+              <tr data-status="cancelled">
+                <td class="order-id">O003</td>
+
+                <td>
+                  <div class="customer-name">
+                    <div class="customer-avatar purple-icon">A</div>
+                    <strong>Ahmad</strong>
+                  </div>
+                </td>
+
+                <td>February</td>
+                <td class="order-price">RM36.00</td>
+
+                <td>
+                  <span class="order-status cancelled-status">
+                    <i class="bi bi-x-circle-fill"></i>
+                    Cancelled
+                  </span>
+                </td>
+              </tr>
+
+
+              <tr data-status="completed">
+                <td class="order-id">O004</td>
+
+                <td>
+                  <div class="customer-name">
+                    <div class="customer-avatar green-icon">A</div>
+                    <strong>Aina</strong>
+                  </div>
+                </td>
+
+                <td>March</td>
+                <td class="order-price">RM89.00</td>
+
+                <td>
+                  <span class="order-status completed-status">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Completed
+                  </span>
+                </td>
+              </tr>
+
+
+              <tr data-status="completed">
+                <td class="order-id">O005</td>
+
+                <td>
+                  <div class="customer-name">
+                    <div class="customer-avatar peach-icon">M</div>
+                    <strong>Mei</strong>
+                  </div>
+                </td>
+
+                <td>March</td>
+                <td class="order-price">RM65.00</td>
+
+                <td>
+                  <span class="order-status completed-status">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Completed
+                  </span>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <p id="noOrders" class="no-orders" style="display:none;">
+            No orders found.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- BOTTOM MESSAGE -->
+      <section class="dashboard-message">
+
+        <i class="bi bi-stars"></i>
+
+        <p>
+          Happy customers make a happy bakery.
+          Thank you for making every order special!
+        </p>
+
+        <span>♡</span>
+
+      </section>
+
+
+      <!-- FOOTER -->
+      <footer class="dashboard-footer">
+        © 2026 BEATTY'S BAKERY. ALL RIGHTS RESERVED.
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- ORDER SEARCH AND FILTER -->
+  <script>
+
+    const orderSearch = document.getElementById("orderSearch");
+    const statusFilter = document.getElementById("statusFilter");
+    const orderRows = document.querySelectorAll("#ordersTable tbody tr");
+    const noOrders = document.getElementById("noOrders");
+    const orderCount = document.getElementById("orderCount");
+
+    function filterOrders() {
+
+      const searchValue = orderSearch.value.toLowerCase();
+      const selectedStatus = statusFilter.value;
+
+      let visibleCount = 0;
+
+      orderRows.forEach(function(row) {
+
+        const rowText = row.textContent.toLowerCase();
+        const rowStatus = row.dataset.status;
+
+        const matchesSearch = rowText.includes(searchValue);
+
+        const matchesStatus =
+          selectedStatus === "all" || rowStatus === selectedStatus;
+
+        if (matchesSearch && matchesStatus) {
+
+          row.style.display = "";
+          visibleCount++;
+
+        } else {
+
+          row.style.display = "none";
+
+        }
+
+      });
+
+      noOrders.style.display = visibleCount === 0 ? "block" : "none";
+
+      orderCount.textContent = visibleCount + " orders found";
+
+    }
+
+    orderSearch.addEventListener("input", filterOrders);
+    statusFilter.addEventListener("change", filterOrders);
+
+  </script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

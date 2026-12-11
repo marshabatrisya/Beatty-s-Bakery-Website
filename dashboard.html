@@ -1,0 +1,354 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Beatty's Bakery Management System">
+
+  <title>Dashboard | Beatty's Bakery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+  <!-- FLOATING BUBBLE BACKGROUND -->
+  <div class="dashboard-bubbles" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-brand">
+
+        <div class="sidebar-logo">
+          <i class="bi bi-cake2-fill"></i>
+        </div>
+
+        <div>
+          <h4>Beatty's</h4>
+        </div>
+
+      </div>
+
+      <div class="sidebar-label">MAIN MENU</div>
+
+      <nav class="sidebar-nav">
+
+        <a href="dashboard.html" class="sidebar-link active">
+          <i class="bi bi-grid-1x2-fill"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="products.html" class="sidebar-link">
+          <i class="bi bi-box-seam"></i>
+          <span>Products</span>
+        </a>
+
+        <a href="orders.html" class="sidebar-link">
+          <i class="bi bi-receipt"></i>
+          <span>Orders</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="sidebar-help">
+          <i class="bi bi-heart-fill"></i>
+          <p>Made with love, baked with passion.</p>
+        </div>
+
+        <a href="index.html" class="sidebar-link logout-link">
+          <i class="bi bi-box-arrow-left"></i>
+          <span>Logout</span>
+        </a>
+
+      </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+      <!-- TOPBAR -->
+      <header class="dashboard-topbar">
+
+        <div>
+          <span class="dashboard-date">BEATTY'S BAKERY · EST. 2026</span>
+          <h2>Dashboard</h2>
+        </div>
+
+        <div class="admin-profile">
+
+          <div class="admin-avatar">
+            <i class="bi bi-person-fill"></i>
+          </div>
+
+          <div>
+            <strong>Admin</strong>
+            <span>Administrator</span>
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- WELCOME BANNER -->
+      <section class="dashboard-welcome">
+
+        <div class="welcome-banner-content">
+
+          <span class="banner-tag">A SWEET DAY BEGINS HERE</span>
+
+          <h1>Welcome back, Admin! <span>♡</span></h1>
+
+          <p>
+            Here's what's happening at Beatty's Bakery today.
+            Let's make every order a little sweeter!
+          </p>
+
+          <a href="orders.html" class="banner-button">
+            View Orders <i class="bi bi-arrow-right"></i>
+          </a>
+
+        </div>
+
+        <div class="banner-decoration">
+          <i class="bi bi-cake2-fill"></i>
+          <span>♡</span>
+          <span>✧</span>
+        </div>
+
+      </section>
+
+
+      <!-- SUMMARY CARDS -->
+      <section class="dashboard-stats">
+
+        <div class="stat-card">
+
+          <div class="stat-icon pink-icon">
+            <i class="bi bi-box-seam"></i>
+          </div>
+
+          <div class="stat-info">
+            <span>Total Products</span>
+            <h3>5</h3>
+            <small>Available products</small>
+          </div>
+
+          <i class="bi bi-three-dots stat-more"></i>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-icon peach-icon">
+            <i class="bi bi-receipt"></i>
+          </div>
+
+          <div class="stat-info">
+            <span>Total Orders</span>
+            <h3>5</h3>
+            <small>Recorded orders</small>
+          </div>
+
+          <i class="bi bi-three-dots stat-more"></i>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-icon purple-icon">
+            <i class="bi bi-currency-dollar"></i>
+          </div>
+
+          <div class="stat-info">
+            <span>Completed Revenue</span>
+            <h3>RM199.00</h3>
+            <small>From completed orders</small>
+          </div>
+
+          <i class="bi bi-three-dots stat-more"></i>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-icon green-icon">
+            <i class="bi bi-check-circle"></i>
+          </div>
+
+          <div class="stat-info">
+            <span>Completed Orders</span>
+            <h3>4</h3>
+            <small>Sample order records</small>
+          </div>
+
+          <i class="bi bi-three-dots stat-more"></i>
+
+        </div>
+
+      </section>
+
+
+      <!-- CHART AND ACTIVITY -->
+      <section class="dashboard-content-grid">
+
+        <!-- SALES CHART -->
+        <div class="dashboard-panel sales-panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <h3>Monthly Sales Overview</h3>
+              <p>Your bakery's sales performance</p>
+            </div>
+
+            <span class="panel-badge">
+              <i class="bi bi-graph-up-arrow"></i>
+              2026
+            </span>
+
+          </div>
+
+          <div class="chart-container">
+            <canvas id="salesChart"></canvas>
+          </div>
+
+          <div class="chart-summary">
+            <span>Total completed sales</span>
+            <strong>RM199.00</strong>
+          </div>
+
+        </div>
+
+
+        <!-- QUICK OVERVIEW -->
+        <div class="dashboard-panel activity-panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <h3>Quick Overview</h3>
+              <p>Bakery management shortcuts</p>
+            </div>
+
+          </div>
+
+
+          <a href="products.html" class="activity-item">
+
+            <div class="activity-icon pink-icon">
+              <i class="bi bi-box-seam"></i>
+            </div>
+
+            <div class="activity-text">
+              <strong>Manage Products</strong>
+              <span>View and update bakery products</span>
+            </div>
+
+            <i class="bi bi-chevron-right activity-arrow"></i>
+
+          </a>
+
+
+          <a href="orders.html" class="activity-item">
+
+            <div class="activity-icon peach-icon">
+              <i class="bi bi-receipt"></i>
+            </div>
+
+            <div class="activity-text">
+              <strong>Manage Orders</strong>
+              <span>Review customer orders</span>
+            </div>
+
+            <i class="bi bi-chevron-right activity-arrow"></i>
+
+          </a>
+
+
+          <div class="activity-item">
+
+            <div class="activity-icon green-icon">
+              <i class="bi bi-heart"></i>
+            </div>
+
+            <div class="activity-text">
+              <strong>Bakery Reminder</strong>
+              <span>Keep every order fresh and sweet!</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- BOTTOM MESSAGE -->
+      <section class="dashboard-message">
+
+        <i class="bi bi-stars"></i>
+
+        <p>
+          Every delicious creation starts with passion.
+          Keep baking beautiful moments!
+        </p>
+
+        <span>♡</span>
+
+      </section>
+
+
+      <!-- FOOTER -->
+      <footer class="dashboard-footer">
+        © 2026 BEATTY'S BAKERY. ALL RIGHTS RESERVED.
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- CHART JS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
